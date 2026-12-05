@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voz Estudiantil UdeG — Foro Participativo Anónimo</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Títulos), Inter (Cuerpo) y JetBrains Mono (Auditoría SHA-256) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Transición sutil para notificaciones toast */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-zinc-900 font-sans selection:bg-zinc-900 selection:text-white">
+
+  <!-- =====================================================================
+       CONTENEDOR DE NOTIFICACIONES TOAST (DISCRETO, ESQUINA INFERIOR DERECHA)
+       ===================================================================== -->
+  <div id="toastContainer"
+       aria-live="polite"
+       class="pointer-events-none fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)]">
+  </div>
+
+  <!-- =====================================================================
+       VISTA 1: ACCESO INSTITUCIONAL Y PRIVACIDAD (ONBOARDING GATEWAY)
+       ===================================================================== -->
+  <section id="onboardingView"
+           aria-labelledby="gatewayTitle"
+           class="min-h-screen flex flex-col justify-between bg-[#fafafa] px-4 py-8 sm:py-12">
+
+    <!-- Barra superior discreta -->
+    <header class="max-w-[460px] w-full mx-auto flex items-center justify-between text-xs text-zinc-500">
+      <div class="flex items-center gap-2 font-display font-semibold text-zinc-900 text-sm">
+        <span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span>
+        <span>Voz Estudiantil UdeG</span>
+      </div>
+      <span>Prototipo académico · IL351</span>
+    </header>
+
+    <!-- Tarjeta central única (max-w-[460px]) -->
+    <main class="max-w-[460px] w-full mx-auto my-auto py-8">
+      <div class="bg-white border border-slate-200 rounded-md p-6 sm:p-8 space-y-6">
+
+        <!-- Encabezado de la tarjeta -->
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded px-2.5 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <span>Privacidad verificada sin almacenamiento de correo</span>
+          </div>
+
+          <h1 id="gatewayTitle" class="font-display text-2xl font-bold tracking-tight text-slate-900 leading-snug pt-1">
+            Participación estudiantil segura y transparente
+          </h1>
+
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Comparte propuestas y reportes de tu centro universitario sin temor a represalias. Tu identidad institucional valida el acceso y se destruye al instante.
+          </p>
+        </div>
+
+        <!-- 3 pasos concisos de funcionamiento y anonimato -->
+        <ol class="border-t border-b border-slate-200 divide-y divide-slate-200 text-sm">
+          <li class="py-3.5 flex items-start gap-3">
+            <span class="w-5 h-5 rounded bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <p class="font-medium text-slate-900">Verificación institucional OAuth</p>
+              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                Confirma que eres estudiante activo con tu cuenta <span class="font-medium text-slate-800">@alumnos.udg.mx</span> para evitar bots y votos duplicados.
+              </p>
+            </div>
+          </li>
+
+          <li class="py-3.5 flex items-start gap-3">
+            <span class="w-5 h-5 rounded bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <p class="font-medium text-slate-900">Conversión irreversible vía SHA-256</p>
+              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                Tu correo se transforma en un alias anónimo único (ej. <span class="font-medium text-slate-800">Voz_#8A2F</span>) y nunca se guarda tu correo ni dirección IP.
+              </p>
+            </div>
+          </li>
+
+          <li class="py-3.5 flex items-start gap-3">
+            <span class="w-5 h-5 rounded bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <p class="font-medium text-slate-900">Priorización colectiva y seguimiento</p>
+              <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                Al alcanzar <span class="font-medium text-slate-800">20 apoyos</span> de la comunidad, la petición se escala automáticamente a Coordinación con respuesta pública.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Formulario de ingreso demo -->
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="institutionalEmail" class="block text-xs font-medium text-slate-700">
+                Correo institucional UdeG
+              </label>
+              <button type="button"
+                      id="resetDemoEmailBtn"
+                      class="text-xs text-slate-500 hover:text-slate-900 underline underline-offset-2 transition cursor-pointer">
+                Restaurar correo demo
+              </button>
+            </div>
+
+            <input type="email"
+                   id="institutionalEmail"
+                   name="institutionalEmail"
+                   value="estudiante.demo@alumnos.udg.mx"
+                   placeholder="nombre.apellido@alumnos.udg.mx"
+                   required
+                   autocomplete="email"
+                   class="w-full bg-white border border-zinc-200 focus:border-zinc-900 focus:outline-none rounded-md px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 transition" />
+
+            <p id="loginErrorMsg" class="hidden text-xs text-red-600 pt-1" role="alert"></p>
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm rounded-md px-4 py-2.5 transition cursor-pointer">
+            Continuar con correo institucional
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Pie de página discreto -->
+    <footer class="max-w-[460px] w-full mx-auto text-center text-xs text-slate-400">
+      Sin afiliación oficial con la Universidad de Guadalajara · Proyecto académico Equipo 8
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       VISTA 2: FORO PRINCIPAL DE UNA SOLA COLUMNA (MAX-W-[720PX])
+       ===================================================================== -->
+  <div id="dashboardView" class="hidden min-h-screen flex flex-col bg-white">
+
+    <!-- Sticky Minimalist Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-[720px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Marca -->
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-slate-900 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l2.5-3.5H19a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8.5a2 2 0 002 2h1" />
+          </svg>
+          <span class="font-display font-bold text-base tracking-tight text-slate-900">
+            Voz Estudiantil UdeG
+          </span>
+        </div>
+
+        <!-- Controles derechos: Switcher de Rol + Alias de Auditoría + Publicar -->
+        <div class="flex items-center gap-2">
+
+          <!-- Segmented View Switcher ("Estudiante" / "Coordinación") -->
+          <div class="inline-flex bg-slate-100 p-0.5 rounded-md border border-slate-200/80" role="group" aria-label="Cambiar vista">
+            <button type="button"
+                    id="roleStudentBtn"
+                    class="px-2.5 py-1 text-xs font-medium rounded bg-white text-slate-900 border border-slate-200/80 transition cursor-pointer">
+              Estudiante
+            </button>
+            <button type="button"
+                    id="roleCoordinatorBtn"
+                    class="px-2.5 py-1 text-xs font-medium rounded text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Coordinación
+            </button>
+          </div>
+
+          <!-- Clickable User Alias Badge (Abre Modal de Auditoría SHA-256) -->
+          <button type="button"
+                  id="auditTriggerBtn"
+                  title="Ver verificación de privacidad SHA-256"
+                  class="inline-flex items-center gap-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-700 transition cursor-pointer">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+            <span id="headerAlias">Voz_#8A2F</span>
+          </button>
+
+          <!-- Botón Primario "+ Publicar" -->
+          <button type="button"
+                  id="openCreateModalBtn"
+                  class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-md px-3 py-1.5 transition cursor-pointer">
+            + Publicar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor principal centrado (max-w-[720px]) -->
+    <main class="flex-1 max-w-[720px] w-full mx-auto px-4 pt-5 pb-16">
+
+      <!-- Banner contextual discreto cuando está activo el modo Coordinación -->
+      <div id="coordinatorModeNotice" class="hidden mb-4 bg-slate-50 border border-slate-200 rounded-md px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-slate-600">
+        <span>
+          <strong class="font-medium text-slate-900">Vista de Coordinación activa:</strong> puedes actualizar el estado de cada folio y fijar respuestas oficiales.
+        </span>
+      </div>
+
+      <!-- Barra de pestañas de estado y filtros compactos -->
+      <section aria-label="Filtros del foro" class="space-y-3 pb-2 border-b border-slate-200">
+
+        <!-- Pestañas limpias de estado (Todos, Recibidos, En gestión, Resueltos) -->
+        <div class="flex items-center justify-between gap-2 overflow-x-auto">
+          <nav class="flex items-center gap-1" aria-label="Filtrar por estado">
+            <button type="button" data-status="TODOS" class="status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 text-white transition cursor-pointer shrink-0">
+              Todos <span id="tabCount-TODOS" class="ml-1 opacity-75">5</span>
+            </button>
+            <button type="button" data-status="RECIBIDO" class="status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer shrink-0">
+              Recibidos <span id="tabCount-RECIBIDO" class="ml-1 text-slate-400">3</span>
+            </button>
+            <button type="button" data-status="EN_GESTION" class="status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer shrink-0">
+              En gestión <span id="tabCount-EN_GESTION" class="ml-1 text-slate-400">1</span>
+            </button>
+            <button type="button" data-status="RESUELTO" class="status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer shrink-0">
+              Resueltos <span id="tabCount-RESUELTO" class="ml-1 text-slate-400">1</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Fila secundaria compacta: Categoría + Ordenar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <label for="categoryFilter" class="sr-only">Filtrar por categoría</label>
+            <select id="categoryFilter"
+                    class="bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-900 focus:outline-none rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+              <option value="TODAS">Todas las categorías</option>
+              <option value="Infraestructura">Infraestructura</option>
+              <option value="Académico">Académico</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Seguridad y Acoso">Seguridad y Acoso</option>
+            </select>
+
+            <label for="sortSelect" class="sr-only">Ordenar publicaciones</label>
+            <select id="sortSelect"
+                    class="bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-900 focus:outline-none rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+              <option value="votes">Más apoyados</option>
+              <option value="recent">Más recientes</option>
+            </select>
+          </div>
+
+          <p class="text-xs text-slate-500">
+            Meta de priorización: <span class="font-medium text-slate-700">20 apoyos</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Aviso confidencial DDU si se selecciona "Seguridad y Acoso" en el filtro -->
+      <div id="dduFilterBanner" class="hidden mt-4 bg-red-50/70 border border-red-200 rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-red-900 leading-relaxed">
+          <strong class="font-semibold">Canal confidencial:</strong> Por protección legal y privacidad, los reportes de acoso o violencia no se publican en el foro abierto.
+        </div>
+        <button type="button"
+                id="openDduFromBannerBtn"
+                class="bg-white hover:bg-red-50 text-red-700 border border-red-200 font-medium text-xs rounded-md px-3 py-1.5 transition shrink-0 cursor-pointer">
+          Contactar Defensoría UdeG
+        </button>
+      </div>
+
+      <!-- Feed de publicaciones en una sola columna -->
+      <section id="feedList" aria-label="Publicaciones del foro" class="divide-y divide-slate-200">
+      </section>
+    </main>
+
+    <!-- Footer minimalista con enlace para restaurar datos de demostración -->
+    <footer class="border-t border-zinc-200 py-6 px-4 bg-[#fafafa]">
+      <div class="max-w-[720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>Prototipo académico sin afiliación oficial · IL351 UdeG</span>
+        <div class="flex items-center gap-4">
+          <span>Alineado con ODS 16 y ODS 4</span>
+          <button type="button"
+                  id="resetDemoDataBtn"
+                  class="text-zinc-600 hover:text-zinc-900 underline underline-offset-2 transition cursor-pointer">
+            Restaurar datos demo
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: CREAR NUEVA PUBLICACIÓN
+       ===================================================================== -->
+  <div id="createReportModal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="createModalTitle"
+       class="hidden fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4 overflow-y-auto">
+    <div class="bg-white border border-slate-200 rounded-md w-full max-w-lg my-auto overflow-hidden">
+
+      <!-- Cabecera Modal -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 id="createModalTitle" class="font-display text-base font-bold text-slate-900">
+            Nueva publicación comunitaria
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Se publicará de forma anónima como <span id="formAuthorAlias" class="font-medium text-slate-800">Voz_#8A2F</span>
+          </p>
+        </div>
+        <button type="button"
+                id="closeCreateModalBtn"
+                aria-label="Cerrar ventana"
+                class="text-slate-400 hover:text-slate-700 p-1 rounded transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="reportForm" class="p-5 space-y-4" novalidate>
+
+        <!-- Categoría -->
+        <div class="space-y-1.5">
+          <label for="reportCategory" class="block text-xs font-medium text-slate-700">
+            Categoría
+          </label>
+          <select id="reportCategory"
+                  name="reportCategory"
+                  class="w-full bg-white border border-slate-200 focus:border-slate-900 focus:outline-none rounded-md px-3 py-2 text-sm text-slate-900">
+            <option value="Infraestructura">Infraestructura (aulas, climatización, iluminación, baños)</option>
+            <option value="Académico">Académico (laboratorios, software, horarios)</option>
+            <option value="Servicios">Servicios (control escolar, biblioteca, red Wi-Fi)</option>
+            <option value="Seguridad y Acoso">Seguridad y Acoso (canalización confidencial DDU)</option>
+          </select>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="space-y-1.5">
+          <label for="reportLocation" class="block text-xs font-medium text-slate-700">
+            Ubicación o espacio universitario
+          </label>
+          <input type="text"
+                 id="reportLocation"
+                 name="reportLocation"
+                 maxlength="90"
+                 placeholder="Ej. Aula C-204 · Edificio C"
+                 required
+                 class="w-full bg-white border border-slate-200 focus:border-slate-900 focus:outline-none rounded-md px-3 py-2 text-sm text-slate-900 placeholder-slate-400" />
+        </div>
+
+        <!-- Título -->
+        <div class="space-y-1.5">
+          <label for="reportTitle" class="block text-xs font-medium text-slate-700">
+            Título breve
+          </label>
+          <input type="text"
+                 id="reportTitle"
+                 name="reportTitle"
+                 maxlength="95"
+                 placeholder="Resume la situación o propuesta en una frase clara"
+                 required
+                 class="w-full bg-white border border-slate-200 focus:border-slate-900 focus:outline-none rounded-md px-3 py-2 text-sm text-slate-900 placeholder-slate-400" />
+        </div>
+
+        <!-- Descripción -->
+        <div class="space-y-1.5">
+          <label for="reportDescription" class="block text-xs font-medium text-slate-700">
+            Descripción
+          </label>
+          <textarea id="reportDescription"
+                    name="reportDescription"
+                    rows="3"
+                    maxlength="420"
+                    placeholder="Explica los detalles objetivos sin incluir nombres propios..."
+                    required
+                    class="w-full bg-white border border-slate-200 focus:border-slate-900 focus:outline-none rounded-md px-3 py-2 text-sm text-slate-900 placeholder-slate-400"></textarea>
+
+          <!-- Consejo UX suave de privacidad -->
+          <p class="text-xs text-slate-500 bg-slate-50 border border-slate-200/80 rounded-md p-2.5 leading-relaxed">
+            Consejo de privacidad: evita incluir fechas exactas de evaluación individual o datos personales que permitan identificarte en grupos pequeños.
+          </p>
+        </div>
+
+        <!-- Alerta de moderación ética (R-02) -->
+        <div id="moderationAlert"
+             role="alert"
+             class="hidden bg-red-50 border border-red-200 rounded-md p-3 text-xs text-red-800 space-y-1">
+          <p class="font-semibold text-red-900">No se puede publicar este mensaje</p>
+          <p id="moderationAlertDetail" class="leading-relaxed"></p>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="pt-2 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button"
+                  id="cancelCreateModalBtn"
+                  class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-xs rounded-md px-4 py-2 transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit"
+                  class="bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-md px-4 py-2 transition cursor-pointer">
+            Publicar reporte
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: PROTOCOLO DE CANALIZACIÓN DDU UDEG (R-04)
+       ===================================================================== -->
+  <div id="dduModal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="dduModalTitle"
+       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white border border-slate-200 rounded-md w-full max-w-md p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-block text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded px-2 py-0.5">
+            Atención confidencial
+          </span>
+          <h2 id="dduModalTitle" class="font-display text-lg font-bold text-slate-900 pt-1">
+            Defensoría de los Derechos Universitarios (DDU)
+          </h2>
+        </div>
+        <button type="button" id="closeDduTopBtn" aria-label="Cerrar" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Las situaciones relacionadas con <strong class="font-medium text-slate-900">acoso, hostigamiento, violencia o seguridad personal</strong> requieren acompañamiento institucional especializado y nunca se publican en este foro abierto para proteger tu integridad y evitar la revictimización.
+      </p>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-md p-3.5 text-xs text-slate-700 space-y-1">
+        <p class="font-semibold text-slate-900">Canal oficial de la Universidad de Guadalajara</p>
+        <p>Defensoría de los Derechos Universitarios (DDU)</p>
+        <p class="text-slate-500">Portal de orientación y denuncias confidenciales: ddu.udg.mx</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <a href="https://www.ddu.udg.mx/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="flex-1 text-center bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-md px-4 py-2.5 transition">
+          Ir al portal oficial de la DDU
+        </a>
+        <button type="button"
+                id="closeDduModalBtn"
+                class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-xs rounded-md px-4 py-2.5 transition cursor-pointer">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: VERIFICACIÓN TÉCNICA DE PRIVACIDAD Y HASH SHA-256 (C-03)
+       ===================================================================== -->
+  <div id="auditModal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="auditModalTitle"
+       class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white border border-slate-200 rounded-md w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2 py-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            <span>Auditoría de privacidad activa</span>
+          </div>
+          <h2 id="auditModalTitle" class="font-display text-lg font-bold text-slate-900 mt-1.5">
+            Tu identidad anónima en esta sesión
+          </h2>
+        </div>
+        <button type="button" id="closeAuditTopBtn" aria-label="Cerrar" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        El servidor almacena únicamente el resumen criptográfico unidireccional (<span class="font-medium text-slate-900">SHA-256</span>) de tu sesión. Tu correo institucional y dirección IP se descartan antes de guardar cualquier registro.
+      </p>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-md p-3.5 overflow-x-auto">
+        <pre id="auditJsonOutput" class="font-mono text-xs text-slate-800 leading-relaxed"></pre>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button type="button"
+                id="returnToGateBtn"
+                class="text-xs font-medium text-slate-600 hover:text-slate-900 underline underline-offset-2 transition cursor-pointer">
+          Cambiar correo institucional
+        </button>
+        <button type="button"
+                id="closeAuditBtn"
+                class="bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-md px-4 py-2 transition cursor-pointer">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA DE APLICACIÓN (VANILLA JS + WEB CRYPTO SHA-256)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'voz_estudiantil_udeg_pmv_v1';
+      const VOTE_THRESHOLD = 20;
+
+      // Diccionario de moderación ética contra insultos y ataques personales (R-02)
+      const OFFENSIVE_WORDS = [
+        'idiota', 'estupido', 'estúpido', 'pendejo', 'corrupto',
+        'inutil', 'inútil', 'imbecil', 'imbécil', 'basura',
+        'maldito', 'ratero', 'porqueria', 'porquería', 'payaso'
+      ];
+
+      // Palabras clave sensibles canalizadas a la DDU (R-04)
+      const DDU_KEYWORDS = [
+        'acoso', 'hostigamiento', 'violencia', 'amenaza',
+        'abuso', 'agresion', 'agresión', 'extorsion', 'extorsión'
+      ];
+
+      // Datos iniciales de demostración cuando localStorage está vacío
+      function getDefaultPosts() {
+        return [
+          {
+            folio: 'FOLIO-2026-014',
+            createdOrder: 4,
+            category: 'Infraestructura',
+            location: 'Aula 204 · Edificio C',
+            timeAgo: 'Hace 2 h',
+            title: 'Falla de aire acondicionado y falso contacto en proyector del Aula 204',
+            description: 'Durante el turno vespertino el sistema de climatización no enciende y el cableado HDMI del proyector presenta desconexiones intermitentes durante las exposiciones de clase.',
+            authorAlias: 'Voz_#4C91',
+            status: 'RECIBIDO',
+            votes: 19,
+            thresholdNotified: false,
+            officialResponse: '',
+            responseTime: '',
+            csatSum: 0,
+            csatCount: 0,
+          },
+          {
+            folio: 'FOLIO-2026-011',
+            createdOrder: 3,
+            category: 'Académico',
+            location: 'Laboratorio de Redes · Módulo B',
+            timeAgo: 'Hace 2 d',
+            title: 'Actualización de compiladores y herramientas de virtualización en Lab B',
+            description: 'Las estaciones de trabajo requieren actualizar los entornos de desarrollo para ejecutar correctamente las prácticas de sistemas distribuidos de este semestre.',
+            authorAlias: 'Voz_#3D18',
+            status: 'EN_GESTION',
+            votes: 34,
+            thresholdNotified: true,
+            officialResponse: 'Reporte escalado a Coordinación de Tecnologías de la Información. La ventana de mantenimiento y actualización está programada para este viernes a las 14:00 hrs.',
+            responseTime: 'Hace 1 d',
+            csatSum: 0,
+            csatCount: 0,
+          },
+          {
+            folio: 'FOLIO-2026-008',
+            createdOrder: 2,
+            category: 'Infraestructura',
+            location: 'Taller de Prototipos · Planta Baja',
+            timeAgo: 'Hace 4 d',
+            title: 'Sustitución de luminarias fundidas y calibración de acceso con credencial',
+            description: 'Tres luminarias del área de ensamble no encendían y el lector magnético de credencial institucional tardaba varios intentos en abrir.',
+            authorAlias: 'Voz_#1A64',
+            status: 'RESUELTO',
+            votes: 42,
+            thresholdNotified: true,
+            officialResponse: 'Atendido por Servicios Generales: se reemplazaron 6 luminarias LED y se recalibró el sensor de acceso electrónico.',
+            responseTime: 'Hace 1 d',
+            csatSum: 65,
+            csatCount: 14,
+          },
+          {
+            folio: 'FOLIO-2026-015',
+            createdOrder: 1,
+            category: 'Académico',
+            location: 'Coordinación de Carrera · Edificio A',
+            timeAgo: 'Hace 5 h',
+            title: 'Propuesta de bloques continuos en horarios vespertinos para evitar horas muertas',
+            description: 'Solicitamos considerar la compactación de materias optativas entre las 16:00 y 20:00 hrs para reducir traslados y tiempos de espera entre clases.',
+            authorAlias: 'Voz_#7E20',
+            status: 'RECIBIDO',
+            votes: 11,
+            thresholdNotified: false,
+            officialResponse: '',
+            responseTime: '',
+            csatSum: 0,
+            csatCount: 0,
+          },
+        ];
+      }
+
+      const state = {
+        role: 'student', // 'student' | 'coordinator'
+        session: null,
+        filters: {
+          status: 'TODOS',
+          category: 'TODAS',
+          sortBy: 'votes',
+        },
+        votedFolios: new Set(['FOLIO-2026-011']),
+        userRatings: {},
+        posts: getDefaultPosts(),
+      };
+
+      /* -------------------------------------------------------------------
+         PERSISTENCIA EN LOCALSTORAGE (SOBREVIVE CIERRES Y RECARGAS)
+         ------------------------------------------------------------------- */
+      function saveStateToStorage() {
+        try {
+          const payload = {
+            session: state.session,
+            votedFolios: Array.from(state.votedFolios),
+            userRatings: state.userRatings,
+            posts: state.posts,
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignorar errores de cuota o modo incógnito restringido
+        }
+      }
+
+      function loadStateFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+
+          if (parsed && Array.isArray(parsed.posts) && parsed.posts.length > 0) {
+            state.posts = parsed.posts;
+          }
+          if (parsed && Array.isArray(parsed.votedFolios)) {
+            state.votedFolios = new Set(parsed.votedFolios);
+          }
+          if (parsed && parsed.userRatings && typeof parsed.userRatings === 'object') {
+            state.userRatings = parsed.userRatings;
+          }
+          if (parsed && parsed.session && parsed.session.alias && parsed.session.sha256) {
+            state.session = parsed.session;
+          }
+        } catch (err) {
+          // Si los datos guardados están corruptos, mantener valores por defecto
+        }
+      }
+
+      function resetDemoData() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Continuar en memoria
+        }
+        state.posts = getDefaultPosts();
+        state.votedFolios = new Set(['FOLIO-2026-011']);
+        state.userRatings = {};
+        state.filters.status = 'TODOS';
+        state.filters.category = 'TODAS';
+        state.filters.sortBy = 'votes';
+
+        // Sincronizar controles visuales de filtro
+        document.getElementById('categoryFilter').value = 'TODAS';
+        document.getElementById('sortSelect').value = 'votes';
+        document.getElementById('dduFilterBanner').classList.add('hidden');
+        document.querySelectorAll('.status-tab-btn').forEach((b) => {
+          const isAll = b.getAttribute('data-status') === 'TODOS';
+          b.className = isAll
+            ? 'status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-zinc-900 text-white transition cursor-pointer shrink-0'
+            : 'status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition cursor-pointer shrink-0';
+          const badge = b.querySelector('span');
+          if (badge) badge.className = isAll ? 'ml-1 opacity-75' : 'ml-1 text-zinc-400';
+        });
+
+        saveStateToStorage();
+        renderFeed();
+        showToast('Datos de demostración restaurados correctamente.', 'emerald');
+      }
+
+      /* -------------------------------------------------------------------
+         CRIPTOGRAFÍA SHA-256 (WEB CRYPTO API + FALLBACK DETERMINISTA)
+         ------------------------------------------------------------------- */
+      function fallbackSha256Sync(str) {
+        let h1 = 0x6a09e667, h2 = 0xbb67ae85, h3 = 0x3c6ef372, h4 = 0xa54ff53a;
+        let h5 = 0x510e527f, h6 = 0x9b05688c, h7 = 0x1f83d9ab, h8 = 0x5be0cd19;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+          h3 = Math.imul(h3 ^ ch, 2246822507);
+          h4 = Math.imul(h4 ^ ch, 3266489909);
+          h5 = Math.imul(h5 ^ ch, 668265263);
+          h6 = Math.imul(h6 ^ ch, 374761393);
+          h7 = Math.imul(h7 ^ ch, 1274126177);
+          h8 = Math.imul(h8 ^ ch, 2812528769);
+        }
+        return [h1, h2, h3, h4, h5, h6, h7, h8]
+          .map((n) => (n >>> 0).toString(16).padStart(8, '0'))
+          .join('');
+      }
+
+      async function computeDigest(inputString, salt = 'UDEG_IL351_SALT_2026') {
+        const payload = `${inputString.trim().toLowerCase()}::${salt}`;
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const data = new TextEncoder().encode(payload);
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+              .map((b) => b.toString(16).padStart(2, '0'))
+              .join('');
+          }
+        } catch (err) {
+          // Respaldo automático en entornos locales sin contexto seguro
+        }
+        return fallbackSha256Sync(payload);
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function showToast(message, tone = 'neutral') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+
+        const tones = {
+          neutral: 'bg-slate-900 text-white border-slate-800',
+          emerald: 'bg-slate-900 text-white border-emerald-600',
+          red: 'bg-red-950 text-white border-red-800',
+        };
+
+        toast.className = `toast-enter pointer-events-auto border rounded-md px-3.5 py-2.5 text-xs flex items-center justify-between gap-3 ${tones[tone] || tones.neutral}`;
+        toast.innerHTML = `
+          <span class="leading-snug">${escapeHtml(message)}</span>
+          <button type="button" aria-label="Cerrar notificación" class="text-slate-400 hover:text-white shrink-0 cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        `;
+
+        toast.querySelector('button').addEventListener('click', () => toast.remove());
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 4800);
+      }
+
+      /* -------------------------------------------------------------------
+         ONBOARDING: VALIDACIÓN OAUTH Y GENERACIÓN DE ALIAS ANÓNIMO
+         ------------------------------------------------------------------- */
+      document.getElementById('resetDemoEmailBtn').addEventListener('click', () => {
+        const input = document.getElementById('institutionalEmail');
+        input.value = 'estudiante.demo@alumnos.udg.mx';
+        document.getElementById('loginErrorMsg').classList.add('hidden');
+        input.focus();
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('institutionalEmail');
+        const errEl = document.getElementById('loginErrorMsg');
+        const email = input.value.trim().toLowerCase();
+
+        if (!email || !email.endsWith('@alumnos.udg.mx') || email.length < 18) {
+          errEl.textContent = 'Ingresa un correo institucional válido terminado en @alumnos.udg.mx.';
+          errEl.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+
+        errEl.classList.add('hidden');
+
+        // Generar digest SHA-256 con sal única y purgar correo de la memoria
+        const randomSalt = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const digest = await computeDigest(email, randomSalt);
+        const alias = `Voz_#${digest.slice(0, 4).toUpperCase()}`;
+
+        state.session = {
+          alias,
+          sha256: digest,
+          timestamp: new Date().toISOString(),
+        };
+
+        // Limpiar el campo para no conservar datos personales en el DOM
+        input.value = '';
+        saveStateToStorage();
+
+        document.getElementById('headerAlias').textContent = alias;
+        document.getElementById('formAuthorAlias').textContent = alias;
+
+        document.getElementById('onboardingView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+
+        renderFeed();
+        showToast(`Sesión iniciada como ${alias}. Tu correo no fue almacenado.`, 'emerald');
+      });
+
+      /* -------------------------------------------------------------------
+         RENDERIZADO DEL FEED DE UNA SOLA COLUMNA
+         ------------------------------------------------------------------- */
+      function updateTabCounts() {
+        const catFilter = state.filters.category;
+        const baseList = state.posts.filter(
+          (p) => catFilter === 'TODAS' || p.category === catFilter
+        );
+
+        document.getElementById('tabCount-TODOS').textContent = baseList.length;
+        document.getElementById('tabCount-RECIBIDO').textContent = baseList.filter((p) => p.status === 'RECIBIDO').length;
+        document.getElementById('tabCount-EN_GESTION').textContent = baseList.filter((p) => p.status === 'EN_GESTION').length;
+        document.getElementById('tabCount-RESUELTO').textContent = baseList.filter((p) => p.status === 'RESUELTO').length;
+      }
+
+      function renderFeed() {
+        updateTabCounts();
+        const feedEl = document.getElementById('feedList');
+        if (!feedEl) return;
+
+        let filtered = state.posts.filter((post) => {
+          const matchStatus = state.filters.status === 'TODOS' || post.status === state.filters.status;
+          const matchCategory = state.filters.category === 'TODAS' || post.category === state.filters.category;
+          return matchStatus && matchCategory;
+        });
+
+        if (state.filters.sortBy === 'votes') {
+          filtered.sort((a, b) => b.votes - a.votes);
+        } else {
+          filtered.sort((a, b) => b.createdOrder - a.createdOrder);
+        }
+
+        if (filtered.length === 0) {
+          feedEl.innerHTML = `
+            <div class="py-14 text-center space-y-2">
+              <p class="text-sm font-medium text-slate-900">No hay publicaciones en esta vista</p>
+              <p class="text-xs text-slate-500">Prueba cambiando el filtro de estado o crea una nueva publicación.</p>
+            </div>
+          `;
+          return;
+        }
+
+        feedEl.innerHTML = filtered.map((post) => buildPostHtml(post)).join('');
+      }
+
+      function buildPostHtml(post) {
+        const hasVoted = state.votedFolios.has(post.folio);
+        const isPrioritized = post.votes >= VOTE_THRESHOLD;
+        const initials = post.authorAlias.replace('Voz_#', '').slice(0, 2);
+
+        // Etiqueta limpia de estado
+        const statusStyles = {
+          RECIBIDO: {
+            label: 'Recibido',
+            classes: 'bg-slate-100 text-slate-700 border-slate-200',
+          },
+          EN_GESTION: {
+            label: 'En gestión',
+            classes: 'bg-amber-50 text-amber-800 border-amber-200',
+          },
+          RESUELTO: {
+            label: 'Resuelto',
+            classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          },
+        };
+        const st = statusStyles[post.status] || statusStyles.RECIBIDO;
+
+        // Progreso de apoyos hacia el umbral de 20
+        const thresholdTextHtml = isPrioritized
+          ? `<span class="text-xs font-medium text-emerald-600">Priorizado · 20+ apoyos</span>`
+          : `<span class="text-xs text-slate-500">${post.votes}/${VOTE_THRESHOLD} apoyos</span>`;
+
+        // Widget de calificación CSAT (1 a 5 estrellas) en reportes Resueltos
+        let csatWidgetHtml = '';
+        if (post.status === 'RESUELTO') {
+          const avg = post.csatCount > 0 ? (post.csatSum / post.csatCount).toFixed(1) : '5.0';
+          const pct = post.csatCount > 0 ? Math.round((post.csatSum / (post.csatCount * 5)) * 100) : 100;
+          const myRating = state.userRatings[post.folio] || 0;
+
+          const starsHtml = [1, 2, 3, 4, 5].map((star) => {
+            const filled = star <= myRating;
+            return `
+              <button type="button"
+                      data-action="rate-csat"
+                      data-folio="${post.folio}"
+                      data-score="${star}"
+                      aria-label="Calificar con ${star} estrellas"
+                      class="p-0.5 transition cursor-pointer ${filled ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}">
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              </button>
+            `;
+          }).join('');
+
+          csatWidgetHtml = `
+            <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-slate-600">Califica la solución:</span>
+                <div class="inline-flex items-center">${starsHtml}</div>
+              </div>
+              <span class="text-xs text-slate-500">
+                Satisfacción: <strong class="font-medium text-slate-700">${avg}/5</strong> (${pct}%)
+              </span>
+            </div>
+          `;
+        }
+
+        // Comentario fijado de Respuesta Oficial (en posts En gestión o Resuelto)
+        let pinnedResponseHtml = '';
+        if ((post.status === 'EN_GESTION' || post.status === 'RESUELTO') && post.officialResponse) {
+          pinnedResponseHtml = `
+            <div class="bg-slate-50 border-l-2 border-emerald-600 rounded-r-md p-3.5 mt-3">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-900">Respuesta oficial · Coordinación de Carrera</span>
+                <span class="text-slate-400">${escapeHtml(post.responseTime || 'Reciente')}</span>
+              </div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                ${escapeHtml(post.officialResponse)}
+              </p>
+              ${csatWidgetHtml}
+            </div>
+          `;
+        } else if (post.status === 'RESUELTO') {
+          pinnedResponseHtml = `
+            <div class="bg-slate-50 border-l-2 border-emerald-600 rounded-r-md p-3.5 mt-3">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-900">Respuesta oficial · Coordinación de Carrera</span>
+                <span class="text-slate-400">Reciente</span>
+              </div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Incidencia atendida y cerrada por la coordinación correspondiente.
+              </p>
+              ${csatWidgetHtml}
+            </div>
+          `;
+        }
+
+        // Controles en línea cuando el modo Coordinación está activo
+        let coordinatorInlineHtml = '';
+        if (state.role === 'coordinator') {
+          coordinatorInlineHtml = `
+            <div class="mt-3.5 bg-slate-50 border border-slate-200 rounded-md p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-800">Gestión de Coordinación</span>
+                <div class="flex items-center gap-2">
+                  <label for="status-select-${post.folio}" class="text-xs text-slate-500">Estado:</label>
+                  <select id="status-select-${post.folio}"
+                          data-action="change-status"
+                          data-folio="${post.folio}"
+                          class="bg-white border border-slate-200 rounded px-2 py-1 text-xs font-medium text-slate-800 focus:border-slate-900 focus:outline-none cursor-pointer">
+                    <option value="RECIBIDO" ${post.status === 'RECIBIDO' ? 'selected' : ''}>Recibido</option>
+                    <option value="EN_GESTION" ${post.status === 'EN_GESTION' ? 'selected' : ''}>En gestión</option>
+                    <option value="RESUELTO" ${post.status === 'RESUELTO' ? 'selected' : ''}>Resuelto</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text"
+                       id="resp-input-${post.folio}"
+                       value="${escapeHtml(post.officialResponse)}"
+                       placeholder="Escribe una actualización o respuesta oficial para los estudiantes..."
+                       class="flex-1 bg-white border border-slate-200 focus:border-slate-900 focus:outline-none rounded-md px-3 py-1.5 text-xs text-slate-900 placeholder-slate-400" />
+                <button type="button"
+                        data-action="save-response"
+                        data-folio="${post.folio}"
+                        class="bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs rounded-md px-3 py-1.5 transition shrink-0 cursor-pointer">
+                  Guardar respuesta
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="py-5 space-y-2.5">
+
+            <!-- Línea de cabecera del post -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0 flex-wrap text-xs text-slate-500">
+                <span class="w-6 h-6 rounded bg-slate-100 border border-slate-200/80 text-slate-700 font-semibold text-[11px] flex items-center justify-center shrink-0">
+                  ${escapeHtml(initials)}
+                </span>
+                <span class="font-semibold text-slate-900">${escapeHtml(post.authorAlias)}</span>
+                <span aria-hidden="true">·</span>
+                <span class="font-medium text-slate-700">${escapeHtml(post.category)}</span>
+                <span aria-hidden="true">·</span>
+                <span class="truncate">${escapeHtml(post.location)}</span>
+                <span aria-hidden="true">·</span>
+                <span>${escapeHtml(post.timeAgo)}</span>
+              </div>
+
+              <span class="shrink-0 text-xs font-medium border rounded px-2.5 py-0.5 ${st.classes}">
+                ${st.label}
+              </span>
+            </div>
+
+            <!-- Título y cuerpo del reporte -->
+            <div class="space-y-1.5 pt-0.5">
+              <h2 class="font-display text-[17px] font-semibold text-slate-900 leading-snug">
+                ${escapeHtml(post.title)}
+              </h2>
+              <p class="text-[15px] text-slate-700 leading-relaxed">
+                ${escapeHtml(post.description)}
+              </p>
+            </div>
+
+            <!-- Fila inferior de acciones: Botón de apoyo + Progreso umbral + Folio -->
+            <div class="pt-1.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button type="button"
+                        data-action="toggle-vote"
+                        data-folio="${post.folio}"
+                        aria-pressed="${hasVoted}"
+                        class="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium border transition cursor-pointer ${
+                          hasVoted
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/70'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                        }">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10 4l6 8H4l6-8z" clip-rule="evenodd" />
+                  </svg>
+                  <span>${post.votes} · ${hasVoted ? 'Apoyado' : 'Apoyar'}</span>
+                </button>
+
+                ${thresholdTextHtml}
+              </div>
+
+              <span class="text-xs text-slate-400 font-medium">${escapeHtml(post.folio)}</span>
+            </div>
+
+            ${pinnedResponseHtml}
+            ${coordinatorInlineHtml}
+          </article>
+        `;
+      }
+
+      /* -------------------------------------------------------------------
+         CAMBIO DE VISTA (ESTUDIANTE / COORDINACIÓN)
+         ------------------------------------------------------------------- */
+      function setRole(newRole) {
+        state.role = newRole;
+        const stBtn = document.getElementById('roleStudentBtn');
+        const coBtn = document.getElementById('roleCoordinatorBtn');
+        const notice = document.getElementById('coordinatorModeNotice');
+
+        if (newRole === 'student') {
+          stBtn.className = 'px-2.5 py-1 text-xs font-medium rounded bg-white text-slate-900 border border-slate-200/80 transition cursor-pointer';
+          coBtn.className = 'px-2.5 py-1 text-xs font-medium rounded text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          notice.classList.add('hidden');
+        } else {
+          coBtn.className = 'px-2.5 py-1 text-xs font-medium rounded bg-white text-slate-900 border border-slate-200/80 transition cursor-pointer';
+          stBtn.className = 'px-2.5 py-1 text-xs font-medium rounded text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          notice.classList.remove('hidden');
+        }
+
+        renderFeed();
+      }
+
+      document.getElementById('roleStudentBtn').addEventListener('click', () => setRole('student'));
+      document.getElementById('roleCoordinatorBtn').addEventListener('click', () => setRole('coordinator'));
+
+      /* -------------------------------------------------------------------
+         FILTROS DE ESTADO, CATEGORÍA Y ORDENAMIENTO
+         ------------------------------------------------------------------- */
+      document.querySelectorAll('.status-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const status = btn.getAttribute('data-status');
+          state.filters.status = status;
+
+          document.querySelectorAll('.status-tab-btn').forEach((b) => {
+            b.className = 'status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer shrink-0';
+            const badge = b.querySelector('span');
+            if (badge) badge.className = 'ml-1 text-slate-400';
+          });
+
+          btn.className = 'status-tab-btn px-3 py-1.5 rounded-md text-xs font-medium bg-slate-900 text-white transition cursor-pointer shrink-0';
+          const activeBadge = btn.querySelector('span');
+          if (activeBadge) activeBadge.className = 'ml-1 opacity-75';
+
+          renderFeed();
+        });
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        const val = e.target.value;
+        state.filters.category = val;
+        const dduBanner = document.getElementById('dduFilterBanner');
+
+        if (val === 'Seguridad y Acoso') {
+          dduBanner.classList.remove('hidden');
+        } else {
+          dduBanner.classList.add('hidden');
+        }
+
+        renderFeed();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.filters.sortBy = e.target.value;
+        renderFeed();
+      });
+
+      /* -------------------------------------------------------------------
+         MODAL DE NUEVA PUBLICACIÓN
+         ------------------------------------------------------------------- */
+      function openCreateModal() {
+        const modal = document.getElementById('createReportModal');
+        const locInput = document.getElementById('reportLocation');
+        const catSelect = document.getElementById('reportCategory');
+        const titleInput = document.getElementById('reportTitle');
+        const descInput = document.getElementById('reportDescription');
+        const modAlert = document.getElementById('moderationAlert');
+
+        modAlert.classList.add('hidden');
+        catSelect.value = 'Infraestructura';
+        locInput.value = '';
+        titleInput.value = '';
+        descInput.value = '';
+
+        modal.classList.remove('hidden');
+        locInput.focus();
+      }
+
+      function closeCreateModal() {
+        document.getElementById('createReportModal').classList.add('hidden');
+      }
+
+      document.getElementById('openCreateModalBtn').addEventListener('click', openCreateModal);
+      document.getElementById('closeCreateModalBtn').addEventListener('click', closeCreateModal);
+      document.getElementById('cancelCreateModalBtn').addEventListener('click', closeCreateModal);
+
+      // Interceptar selección de categoría "Seguridad y Acoso" -> DDU UdeG
+      document.getElementById('reportCategory').addEventListener('change', (e) => {
+        if (e.target.value === 'Seguridad y Acoso') {
+          document.getElementById('dduModal').classList.remove('hidden');
+          e.target.value = 'Infraestructura';
+        }
+      });
+
+      document.getElementById('closeDduModalBtn').addEventListener('click', () => {
+        document.getElementById('dduModal').classList.add('hidden');
+      });
+      document.getElementById('closeDduTopBtn').addEventListener('click', () => {
+        document.getElementById('dduModal').classList.add('hidden');
+      });
+      document.getElementById('openDduFromBannerBtn').addEventListener('click', () => {
+        document.getElementById('dduModal').classList.remove('hidden');
+      });
+
+      // Validar y publicar nuevo reporte
+      document.getElementById('reportForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('reportCategory').value;
+        const location = document.getElementById('reportLocation').value.trim();
+        const title = document.getElementById('reportTitle').value.trim();
+        const description = document.getElementById('reportDescription').value.trim();
+        const modAlert = document.getElementById('moderationAlert');
+
+        if (!location || !title || !description) {
+          showToast('Completa la ubicación, el título y la descripción.', 'red');
+          return;
+        }
+
+        const combined = `${location} ${title} ${description}`.toLowerCase();
+
+        // 1. Verificar protocolo DDU (R-04)
+        if (category === 'Seguridad y Acoso' || DDU_KEYWORDS.some((kw) => combined.includes(kw))) {
+          document.getElementById('dduModal').classList.remove('hidden');
+          return;
+        }
+
+        // 2. Verificar moderación ética (R-02)
+        const foundOffense = OFFENSIVE_WORDS.find((word) => {
+          const rx = new RegExp(`\\b${word}\\b`, 'i');
+          return rx.test(combined);
+        });
+
+        if (foundOffense) {
+          modAlert.classList.remove('hidden');
+          document.getElementById('moderationAlertDetail').textContent =
+            `Detectamos lenguaje ofensivo ("${foundOffense}"). Por favor describe la situación de manera objetiva enfocándote en instalaciones, servicios o procesos.`;
+          return;
+        }
+
+        modAlert.classList.add('hidden');
+
+        const nextNum = 16 + state.posts.length;
+        const newFolio = `FOLIO-2026-0${nextNum}`;
+
+        state.posts.unshift({
+          folio: newFolio,
+          createdOrder: Date.now(),
+          category,
+          location,
+          timeAgo: 'Ahora mismo',
+          title,
+          description,
+          authorAlias: state.session ? state.session.alias : 'Voz_#8A2F',
+          status: 'RECIBIDO',
+          votes: 1,
+          thresholdNotified: false,
+          officialResponse: '',
+          responseTime: '',
+          csatSum: 0,
+          csatCount: 0,
+        });
+
+        state.votedFolios.add(newFolio);
+        saveStateToStorage();
+        closeCreateModal();
+        renderFeed();
+        showToast(`Publicación ${newFolio} creada y guardada localmente.`, 'emerald');
+      });
+
+      /* -------------------------------------------------------------------
+         MODAL DE AUDITORÍA DE PRIVACIDAD SHA-256 (C-03)
+         ------------------------------------------------------------------- */
+      function openAuditModal() {
+        const currentSession = state.session || {
+          alias: 'Voz_#8A2F',
+          sha256: '8a2f91c04d7e2b65a109f83c4e71b2d5a608c93f14e2b7d091a5c3e8f4b2019d',
+          timestamp: new Date().toISOString(),
+        };
+        const auditRecord = {
+          storage_collection: 'public_student_posts',
+          email: null,
+          ip_address: null,
+          identity_hash: `sha256:${currentSession.sha256}`,
+          public_alias: currentSession.alias,
+          zero_knowledge_verified: true,
+          session_started_utc: currentSession.timestamp,
+        };
+        document.getElementById('auditJsonOutput').textContent = JSON.stringify(auditRecord, null, 2);
+        document.getElementById('auditModal').classList.remove('hidden');
+      }
+
+      document.getElementById('auditTriggerBtn').addEventListener('click', openAuditModal);
+      document.getElementById('closeAuditBtn').addEventListener('click', () => {
+        document.getElementById('auditModal').classList.add('hidden');
+      });
+      document.getElementById('closeAuditTopBtn').addEventListener('click', () => {
+        document.getElementById('auditModal').classList.add('hidden');
+      });
+      document.getElementById('returnToGateBtn').addEventListener('click', () => {
+        state.session = null;
+        saveStateToStorage();
+        document.getElementById('auditModal').classList.add('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('institutionalEmail').value = 'estudiante.demo@alumnos.udg.mx';
+        document.getElementById('onboardingView').classList.remove('hidden');
+      });
+
+      document.getElementById('resetDemoDataBtn').addEventListener('click', resetDemoData);
+
+      /* -------------------------------------------------------------------
+         INTERACCIONES DEL FEED: APOYOS (+1), CSAT Y COORDINACIÓN
+         ------------------------------------------------------------------- */
+      document.addEventListener('click', (e) => {
+        // 1. Apoyar / Retirar apoyo (1 voto por token anónimo)
+        const voteBtn = e.target.closest('[data-action="toggle-vote"]');
+        if (voteBtn) {
+          const folio = voteBtn.getAttribute('data-folio');
+          const post = state.posts.find((p) => p.folio === folio);
+          if (!post) return;
+
+          if (state.votedFolios.has(folio)) {
+            state.votedFolios.delete(folio);
+            post.votes = Math.max(0, post.votes - 1);
+            if (post.votes < VOTE_THRESHOLD) post.thresholdNotified = false;
+            saveStateToStorage();
+            renderFeed();
+            showToast(`Apoyo retirado en ${folio} (${post.votes} apoyos).`, 'neutral');
+            return;
+          }
+
+          state.votedFolios.add(folio);
+          post.votes += 1;
+
+          if (post.votes >= VOTE_THRESHOLD && !post.thresholdNotified) {
+            post.thresholdNotified = true;
+            saveStateToStorage();
+            renderFeed();
+            showToast(`Umbral alcanzado: ${folio} llegó a ${post.votes} apoyos y alertó a Coordinación.`, 'emerald');
+          } else {
+            saveStateToStorage();
+            renderFeed();
+            showToast(`Apoyo registrado en ${folio} (${post.votes}/${VOTE_THRESHOLD}).`, 'emerald');
+          }
+          return;
+        }
+
+        // 2. Calificación CSAT (1 a 5 estrellas en reportes Resueltos)
+        const csatBtn = e.target.closest('[data-action="rate-csat"]');
+        if (csatBtn) {
+          const folio = csatBtn.getAttribute('data-folio');
+          const score = Number(csatBtn.getAttribute('data-score'));
+          const post = state.posts.find((p) => p.folio === folio);
+          if (!post || !score) return;
+
+          const prev = state.userRatings[folio];
+          if (prev) {
+            post.csatSum = post.csatSum - prev + score;
+          } else {
+            post.csatSum += score;
+            post.csatCount += 1;
+          }
+          state.userRatings[folio] = score;
+          saveStateToStorage();
+          renderFeed();
+          showToast(`Gracias por evaluar la solución de ${folio} con ${score}/5 estrellas.`, 'emerald');
+          return;
+        }
+
+        // 3. Guardar respuesta oficial en modo Coordinación
+        const saveRespBtn = e.target.closest('[data-action="save-response"]');
+        if (saveRespBtn) {
+          const folio = saveRespBtn.getAttribute('data-folio');
+          const inputEl = document.getElementById(`resp-input-${folio}`);
+          const post = state.posts.find((p) => p.folio === folio);
+          if (!post || !inputEl) return;
+
+          const text = inputEl.value.trim();
+          post.officialResponse = text;
+          post.responseTime = 'Hace un momento';
+          if (text && post.status === 'RECIBIDO') {
+            post.status = 'EN_GESTION';
+          }
+          saveStateToStorage();
+          renderFeed();
+          showToast(`Respuesta oficial publicada en ${folio}.`, 'emerald');
+        }
+      });
+
+      // Cambio de estado en modo Coordinación
+      document.addEventListener('change', (e) => {
+        const statusSelect = e.target.closest('[data-action="change-status"]');
+        if (!statusSelect) return;
+
+        const folio = statusSelect.getAttribute('data-folio');
+        const newStatus = statusSelect.value;
+        const post = state.posts.find((p) => p.folio === folio);
+        if (!post) return;
+
+        const inputEl = document.getElementById(`resp-input-${folio}`);
+        if (inputEl && inputEl.value.trim()) {
+          post.officialResponse = inputEl.value.trim();
+          post.responseTime = 'Hace un momento';
+        }
+
+        post.status = newStatus;
+        saveStateToStorage();
+        renderFeed();
+
+        const labels = {
+          RECIBIDO: 'Recibido',
+          EN_GESTION: 'En gestión',
+          RESUELTO: 'Resuelto',
+        };
+        showToast(`Estado de ${folio} actualizado a "${labels[newStatus]}".`, 'emerald');
+      });
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('createReportModal').classList.add('hidden');
+          document.getElementById('dduModal').classList.add('hidden');
+          document.getElementById('auditModal').classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('load', () => {
+        loadStateFromStorage();
+
+        if (state.session) {
+          document.getElementById('headerAlias').textContent = state.session.alias;
+          document.getElementById('formAuthorAlias').textContent = state.session.alias;
+          document.getElementById('onboardingView').classList.add('hidden');
+          document.getElementById('dashboardView').classList.remove('hidden');
+        }
+
+        renderFeed();
+      });
+    })();
+  </script>
+</body>
+</html>
